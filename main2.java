@@ -1,7 +1,5 @@
 package shomin.algoritm.practice.p11;
 
-import com.sun.source.tree.IfTree;
-
 import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Random;
@@ -124,71 +122,59 @@ public class main2 {
         }
     }
 
+    public static int readInt(String message, int min, int max) {
+        while (true) {
+            try {
+                System.out.println(message);
+                int value = sc.nextInt();
+                sc.nextLine();
+
+                if (value < min || value > max) {
+                    throw new IllegalArgumentException("Помилка: Введіть кількість символів від " + min + " до " + max);
+                }
+                return value;
+
+            }catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }catch (InputMismatchException e) {
+                System.out.println("Помилка: Введіть цифру!!!");
+                sc.nextLine();
+            }
+        }
+    }
+
     public static void chooseDifficulty () throws InterruptedException, IOException {
         new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
         System.out.println("---Оберiть рiвень складностi---");
         System.out.println("1. Легка (2 раунди, 5 сек, 3 літери)");
         System.out.println("2. Середня (4 раунди, 3 сек, 5 літер)");
         System.out.println("3. Для кiтайцив (5 раундів, 1 сек, 6 літер)");
-        int difficulty;
-        while (true) {
-            try {
-                difficulty = sc.nextInt();
-                sc.nextLine();
-                if (difficulty < 1 || difficulty > 3) {
-                    throw new IllegalArgumentException("Введіть цифру більшу за 0 і менше ніж 3");
-                }
-                break;
-            }catch (InputMismatchException e){
-                System.out.println("Помилка: Введіть цифру!!!");
-                sc.nextLine();
-            }catch (IllegalArgumentException e){
-                System.out.println(e.getMessage());
-            }
-        }
+
+        int difficulty = readInt("Ваш вибір", 1, 3);
 
         if (difficulty == 1) {
-            rounds = 2; time = 5000; user_count_letters = 3;
-        } else if (difficulty == 2) {
-            rounds = 4; time = 3000; user_count_letters = 5;
-        } else {
-            rounds = 5; time = 1500; user_count_letters = 6;
+            rounds = 2;
+            time = 5000;
+            user_count_letters = 3;
+        }else if (difficulty == 2) {
+            rounds = 4;
+            time = 3000;
+            user_count_letters = 5;
+        }else if (difficulty == 3) {
+            rounds = 5;
+            time = 1000;
+            user_count_letters = 6;
         }
     }
 
     public static void chooseOwnDifficulty () throws InterruptedException, IOException {
-        while (true) {
-            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-            try {
-                System.out.println("Оберiть кiлькiсть раундiв (3, 4 або 5): ");
-                rounds = sc.nextInt();
-                if (rounds < 3 || rounds > 5) {
-                    throw new IllegalArgumentException("Помилка: Кiлькiсть раундiв 3, 4 або 5");
-                }
+        new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
 
-                System.out.println("Оберiть час (2, 3 або 5 секунд): ");
-                int user_time = sc.nextInt();
-                if (user_time < 2 || user_time > 5) {
-                    throw new IllegalArgumentException("Помилка: час 2, 3 або 5 секунд");
-                }
-                time = user_time * 1000;
+        rounds = readInt("Оберiть кiлькiсть раундiв (3-5): ", 3, 5);
 
-                System.out.println("Оберiть кiлькiсть лiтер: ");
-                user_count_letters = sc.nextInt();
-                if (user_count_letters < 1) {
-                    throw new IllegalArgumentException("Помилка: Не буває стільки букв");
-                }else if (user_count_letters > 15) {
-                    throw new IllegalArgumentException("Помилка: Забагато букв (максимум 15)");
-                }
+        int user_time = readInt("Оберiть час (2-5 секунд)", 2, 5);
+        time = user_time * 1000;
 
-                sc.nextLine();
-                break;
-            }catch (InputMismatchException e){
-                System.out.println("Помилка: Введіть цифри!!!");
-                sc.nextLine();
-            }catch (IllegalArgumentException e){
-                System.out.println(e.getMessage());
-            }
-        }
+        user_count_letters = readInt("Оберiть кiлькiсть лiтер (1-15): ", 1, 15 );
     }
 }
